@@ -21,6 +21,11 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+// Fail fast with a clear message if the race page itself is missing, instead
+// of handing in a game/ folder the grader cannot open.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  throw new Error('main.ts: game/index.html is missing — the Sawah Sprint page must exist before hand-in');
+}
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
